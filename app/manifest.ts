@@ -1,0 +1,2 @@
+import type { MetadataRoute } from "next";
+export default function manifest(): MetadataRoute.Manifest { return { name: "AtendeView · Ianny Imóveis", short_name: "AtendeView", description: "CRM de atendimento imobiliário", start_url: "/clientes", display: "standalone", background_color: "#fff7ed", theme_color: "#ea580c", icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" }] }; }

@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  MASTER
+  MANAGER
+  AGENT
+  ADMINISTRATIVE
+}
+enum CustomerRole {
+  BUYER
+  TENANT
+  OWNER
+  GUARANTOR
+  INVESTOR
+}
+model Team {
+  id String @id @default(uuid())
+  name String @unique
+  users User[]
+  customers Customer[]
+}
+model User {
+  id String @id @default(uuid())
+  name String
+  email String @unique
+  passwordHash String
+  role Role
+  active Boolean @default(true)
+  failedLogins Int @default(0)
+  lockedUntil DateTime?
+  teamId String?
+  team Team? @relation(fields:[teamId], references:[id])
+  sessions Session[]
+  customers Customer[]
+}
+model Session {
+  tokenHash String @id
+  userId String
+  user User @relation(fields:[userId], references:[id], onDelete: Cascade)
+  expiresAt DateTime
+}
+model Customer {
+  id String @id @default(uuid())
+  name String
+  email String?
+  origin String
+  roles CustomerRole[]
+  agentId String
+  agent User @relation(fields:[agentId], references:[id])
+  teamId String?
+  team Team? @relation(fields:[teamId], references:[id])
+  phones CustomerPhone[]
+  createdAt DateTime @default(now())
+  @@index([agentId])
+  @@index([teamId])
+}
+model CustomerPhone {
+  id String @id @default(uuid())
+  customerId String
+  customer Customer @relation(fields:[customerId], references:[id], onDelete: Cascade)
+  number String
+  addedById String
+  createdAt DateTime @default(now())
+}
+model AuditLog {
+  id String @id @default(uuid())
+  userId String
+  action String
+  entityId String?
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@theme {
+  --font-display: "Fraunces", serif;
+  --font-sans: "Lato", system-ui, sans-serif;
+  --font-mono: "Space Mono", monospace;
+  --color-ink: #7d4608; --color-accent: #b84a14; --color-paper: #faf6f2; --color-card: #fefcfa;
+  --color-sand: #f4ece4; --color-line: #d7c3b4; --color-edge: #c58142; --color-muted: #6b5b50; --color-ok: #2e6b40;
+}
+@layer components {
+  .btn { @apply bg-ink text-paper hover:bg-accent rounded-xl px-4 py-2 font-mono text-xs uppercase tracking-wider disabled:opacity-60 transition cursor-pointer; }
+  .btn-ghost { @apply bg-card text-accent border border-dashed border-edge hover:bg-sand; }
+  .btn-danger { @apply bg-card text-red-700 border border-red-300 hover:bg-red-50; }
+  .field { @apply border border-line rounded-xl px-3 py-2 w-full bg-paper focus:outline-none focus:border-ink; }
+  .card { @apply bg-card rounded-2xl border border-dashed border-edge p-4; }
+  .label { @apply font-mono text-xs uppercase tracking-wider text-muted; }
+}
+body { @apply bg-paper text-ink font-sans; }
+h1, h2 { font-family: var(--font-display); }
+h1 { @apply text-3xl md:text-4xl; }
