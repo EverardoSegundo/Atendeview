@@ -6,6 +6,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   async function sair() { "use server"; await logout(); }
   const items = [
     ...(["MASTER", "MANAGER"].includes(u.role) ? [{ href: "/painel", label: "Painel" }] : []),
+    ...(u.role !== "ADMINISTRATIVE" ? [{ href: "/funis", label: "Funis" }, { href: "/tarefas", label: "Tarefas" }] : []),
     { href: "/clientes", label: "Clientes" },
     ...(u.role === "MASTER" ? [{ href: "/usuarios", label: "Usuários" }] : []),
   ];

@@ -9,3 +9,13 @@ export function customerScope(u: U) {
     default: return { id: "nenhum" };
   }
 }
+
+/** Filtro de negócios por perfil. Nega por padrão. */
+export function dealScope(u: U) {
+  switch (u.role) {
+    case "MASTER": return {};
+    case "MANAGER": return { teamId: u.teamId ?? "nenhuma" };
+    case "AGENT": return { agentId: u.id };
+    default: return { id: "nenhum" };
+  }
+}

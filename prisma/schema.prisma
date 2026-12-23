@@ -37,6 +37,7 @@ model User {
   team Team? @relation(fields:[teamId], references:[id])
   sessions Session[]
   customers Customer[]
+  deals Deal[]
 }
 model Session {
   tokenHash String @id
@@ -58,6 +59,7 @@ model Customer {
   createdAt DateTime @default(now())
   @@index([agentId])
   @@index([teamId])
+  deals Deal[]
 }
 model CustomerPhone {
   id String @id @default(uuid())
@@ -73,4 +75,57 @@ model AuditLog {
   action String
   entityId String?
   createdAt DateTime @default(now())
+}
+
+enum Pipeline {
+  RENTAL
+  SALE
+  LAND
+  ACQUISITION
+}
+enum DealStatus {
+  OPEN
+  WON
+  LOST
+}
+model Deal {
+  id String @id @default(uuid())
+  pipeline Pipeline
+  stage String
+  status DealStatus @default(OPEN)
+  lostReason String?
+  customerId String
+  customer Customer @relation(fields:[customerId], references:[id], onDelete: Cascade)
+  agentId String
+  agent User @relation(fields:[agentId], references:[id])
+  teamId String?
+  lastActivityAt DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  history DealHistory[]
+  tasks Task[]
+  @@index([pipeline, status])
+  @@index([agentId])
+  @@index([teamId])
+}
+model DealHistory {
+  id String @id @default(uuid())
+  dealId String
+  deal Deal @relation(fields:[dealId], references:[id], onDelete: Cascade)
+  fromStage String?
+  toStage String
+  userId String
+  note String?
+  createdAt DateTime @default(now())
+  @@index([dealId])
+}
+model Task {
+  id String @id @default(uuid())
+  dealId String
+  deal Deal @relation(fields:[dealId], references:[id], onDelete: Cascade)
+  kind String
+  title String
+  done Boolean @default(false)
+  createdAt DateTime @default(now())
+  @@index([dealId, done])
 }
