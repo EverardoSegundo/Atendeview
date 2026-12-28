@@ -1,4 +1,4 @@
-# AtendeView — CRM da Ianny Imóveis
+# AtendeView — CRM 
 
 CRM imobiliário em português (pt-BR): clientes, funis de negociação, tarefas de retorno, usuários com permissões por perfil e painel de gestão. Baseado na proposta comercial AV-IANNY-20261211 (JW SoftView).
 
