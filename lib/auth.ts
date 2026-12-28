@@ -21,11 +21,15 @@ export async function login(email: string, password: string) {
   return true;
 }
 /** Consulta o banco a cada requisição: usuário revogado perde o acesso na hora. */
-export async function requireUser() {
+export async function currentUser() {
   const t = (await cookies()).get("sid")?.value;
   const s = t ? await db.session.findUnique({ where: { tokenHash: hash(t) }, include: { user: true } }) : null;
-  if (!s || s.expiresAt < new Date() || !s.user.active) redirect("/login");
-  return s.user;
+  return s && s.expiresAt > new Date() && s.user.active ? s.user : null;
+}
+export async function requireUser() {
+  const u = await currentUser();
+  if (!u) redirect("/login");
+  return u;
 }
 
 export async function logout() {

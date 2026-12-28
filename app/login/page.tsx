@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { login } from "@/lib/auth";
-import { SubmitButton } from "@/components/SubmitButton";
+import { LoginForm } from "@/components/LoginForm";
 export default async function Page({ searchParams }: { searchParams: Promise<{ erro?: string }> }) {
   async function entrar(f: FormData) {
     "use server";
@@ -9,17 +9,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
     redirect(ok ? "/" : "/login?erro=1");
   }
   return (
-    <div className="min-h-screen grid place-items-center p-4">
-      <div className="w-full max-w-md space-y-4 text-center">
-        <h1 className="font-display">Atende<span className="text-accent">View</span> <span className="label">Ianny Imóveis</span></h1>
+    <div className="relative min-h-screen grid place-items-center p-4 overflow-hidden">
+      <div aria-hidden className="absolute -top-24 -left-24 size-96 rounded-full bg-accent/30 blur-3xl [animation:float_14s_ease-in-out_infinite]" />
+      <div aria-hidden className="absolute -bottom-32 -right-16 size-[28rem] rounded-full bg-edge/40 blur-3xl [animation:float_18s_ease-in-out_infinite_reverse]" />
+      <div aria-hidden className="absolute top-1/3 right-1/4 size-60 rounded-full bg-ink/15 blur-3xl [animation:float_11s_ease-in-out_infinite]" />
+      <div className="relative w-full max-w-md space-y-4 text-center [animation:rise_.6s_ease-out_both]">
+        <h1 className="font-display text-5xl"><span className="shine">AtendeView</span></h1>
         <p className="text-muted">Central de atendimento, funis e documentos da imobiliária.</p>
-        <form action={entrar} className="card space-y-3 text-left p-6">
-          <h2 className="text-2xl">Entrar na sua conta</h2>
-          {(await searchParams).erro && <p role="alert" className="rounded-xl bg-red-50 text-red-700 p-2 text-sm">E-mail ou senha inválidos, ou acesso bloqueado por 15 minutos.</p>}
-          <label className="label">E-mail<input className="field mt-1 normal-case" name="email" type="email" required autoComplete="username" /></label>
-          <label className="label">Senha<input className="field mt-1 normal-case" name="senha" type="password" required autoComplete="current-password" /></label>
-          <SubmitButton className="w-full">Entrar</SubmitButton>
-        </form>
+        <LoginForm action={entrar} erro={Boolean((await searchParams).erro)} />
         <Link href="/privacidade" className="label hover:underline">Privacidade e LGPD</Link>
       </div>
     </div>

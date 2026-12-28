@@ -8,7 +8,12 @@ async function main() {
   const passwordHash = await argon2.hash(senha, { type: argon2.argon2id });
   for (const role of ["MASTER", "MANAGER", "AGENT", "ADMINISTRATIVE"] as const) {
     const email = `${role.toLowerCase()}@demo.local`;
-    await db.user.upsert({ where: { email }, update: {}, create: { email, name: `Demo ${role}`, role, passwordHash, teamId: team.id } });
+    await db.user.upsert({
+      where: { email },
+      update: { passwordHash, failedLogins: 0, lockedUntil: null, active: true },
+      create: { email, name: `Demo ${role}`, role, passwordHash, teamId: team.id },
+    });
   }
+  console.log("Senha dos usuários de teste redefinida.");
 }
 main().finally(() => db.$disconnect());

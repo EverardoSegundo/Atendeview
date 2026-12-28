@@ -1,5 +1,5 @@
 import "./globals.css";
-export const metadata = { title: "AtendeView · Ianny Imóveis" };
+export const metadata = { title: "AtendeView" };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR">

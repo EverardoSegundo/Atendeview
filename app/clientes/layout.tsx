@@ -13,7 +13,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <div className="md:flex min-h-screen">
       <aside className="md:w-60 md:min-h-screen border-b md:border-b-0 md:border-r border-line p-4 flex flex-col gap-4">
-        <div className="font-display text-2xl">Atende<span className="text-accent">View</span> <span className="label">Ianny</span></div>
+        <div className="font-display text-2xl">Atende<span className="text-accent">View</span></div>
         <Nav items={items} />
         <div className="md:mt-auto text-sm border-t border-line pt-3">
           <p className="font-bold">{u.name}</p><p className="label">{PERFIL[u.role]}</p>
